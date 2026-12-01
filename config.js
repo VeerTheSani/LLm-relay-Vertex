@@ -171,7 +171,7 @@ const config = {
   modelAllowlist: csv(process.env.MODEL_ALLOWLIST),
   rateLimitPerMin: int(process.env.RATE_LIMIT_PER_MIN, 0),
   requestTimeoutMs: int(process.env.REQUEST_TIMEOUT_MS, 120000),
-  maxRetries: int(process.env.MAX_RETRIES, 2),
+  maxRetries: int(process.env.MAX_RETRIES, 0),
   allowedOrigins: csv(process.env.ALLOWED_ORIGINS),
   bodyLimit: process.env.BODY_LIMIT || "50mb",
 
@@ -186,7 +186,7 @@ const config = {
     (serviceAccount && serviceAccount.project_id) ||
     "",
   vertexLocation: (process.env.VERTEX_LOCATION || process.env.GOOGLE_CLOUD_LOCATION || "global").trim(),
-  vertexSafetyThreshold: (process.env.VERTEX_SAFETY_THRESHOLD || "BLOCK_NONE").trim().toUpperCase(),
+  vertexSafetyThreshold: (process.env.VERTEX_SAFETY_THRESHOLD || "OFF").trim().toUpperCase(),
 };
 
 config.vertexConfigured = Boolean(
